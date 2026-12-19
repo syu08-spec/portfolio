@@ -191,7 +191,8 @@ section h2{font:600 clamp(32px,5vw,48px)/1.05 "Instrument Sans",sans-serif;lette
 .wnav svg{width:18px;height:18px}
 .wrow:hover .wnav:not(:disabled),.wnav:focus-visible{opacity:1}
 @media(hover:none){.wnav{display:none}}
-.rows{display:grid}
+.rows{display:grid;gap:40px}
+.egrp .glabel{margin:0 0 4px;font-size:14px;font-weight:600;color:#a53026}
 .row{display:grid;grid-template-columns:160px minmax(0,1fr);gap:24px;padding:20px 0}
 .row .when{color:var(--muted);font-size:15px}
 .row h3{margin:0;font-size:19px;font-weight:600}
@@ -260,15 +261,30 @@ footer .links a:hover{text-decoration:underline;text-underline-offset:4px}
     {title:'Row 3', n:3, ar:'1/1', dir:1, speed:40, items:[1,2,3,4,5]}
   ].map((r, ri) => ({...r, items: r.items.map(k => ({title:`Project title ${ri * 5 + k}`, category:'Category', year:'2026', img:''}))}));
   const exp = [
-    {when:'2026 – 2027', role:'Print Center Assistant', place:'Rhode Island School of Design (RISD), Providence, RI', points:[
-      'Provide professional printing support to students and guide them through operating the print center’s printers.',
-      'Keep the print center running smoothly through daily cleaning and troubleshooting printer issues.'
+    {label:'Experience', items:[
+      {when:'Sep 2026 – Present', role:'Print Center Monitor', place:'Rhode Island School of Design (RISD), Providence, RI', points:[
+        'Support students with printing setup, color management and paper selection to help them print at high quality.',
+        'Troubleshoot printing issues and maintain equipment, ink and paper to keep the print center running smoothly.'
+      ]},
+      {when:'Jun 2026 – Present', role:'Co-Founder & Creative Director', place:'OFFMAP, Beijing, China', points:[
+        'Co-founded OFFMAP, a hackathon organization, and helped plan and run two hackathon events.',
+        'Lead the visual direction of event branding, designing the logo, posters and promotional materials and coordinating a team of designers.'
+      ]},
+      {when:'Sep 2026 – Present', role:'Activity Department Member', place:'CSSA (Chinese Students and Scholars Association), Providence, RI', points:[
+        'Plan and organize student activities and cultural events.',
+        'Coordinate event preparation with the team to create engaging campus experiences.'
+      ]}
+    ]},
+    {label:'Awards', items:[
+      {when:'', role:'Excellence Award', place:'Hong Kong Digital Art and Design Competition'},
+      {when:'', role:'Bronze Award', place:'Singapore Art Design Competition'}
     ]}
   ];
   const skills = [
     {group:'Design Tools', items:['Adobe After Effects','Adobe Illustrator','Adobe InDesign','Adobe Photoshop','Canva','Figma']},
     {group:'AI Tools', items:['ChatGPT','Claude','Codex']},
-    {group:'Languages', items:['Chinese (Mandarin)','English']}
+    {group:'Languages', items:['Chinese (Mandarin)','English']},
+    {group:'Interests', items:['Art Museums & Exhibitions','Drawing & Sketching','Film & Cinema','Video Games']}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const card = (w, n, clone) => `<article class="work" tabindex="${clone ? -1 : 0}"${clone ? ' aria-hidden="true"' : ''} aria-label="${esc(w.title)}, ${esc(w.category)}, ${esc(w.year)}"${w.img ? '' : ` style="background:hsl(220 8% ${88 - (n % 3) * 3}%)"`}>${w.img ? `<img src="${esc(w.img)}" alt="${esc(w.title)}" loading="lazy">` : ''}<div class="info"><b>${esc(w.title)}</b><span>${esc(w.category)}, ${esc(w.year)}</span></div></article>`;
@@ -314,7 +330,8 @@ footer .links a:hover{text-decoration:underline;text-underline-offset:4px}
     };
     requestAnimationFrame(tick);
   }
-  document.getElementById('expRows').innerHTML = exp.map(e => `<div class="row"><div class="when">${esc(e.when)}</div><div><h3>${esc(e.role)}</h3><p>${esc(e.place)}</p>${e.points ? `<ul>${e.points.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</div></div>`).join('');
+  const expRow = e => `<div class="row"><div class="when">${esc(e.when)}</div><div><h3>${esc(e.role)}</h3><p>${esc(e.place)}</p>${e.points ? `<ul>${e.points.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</div></div>`;
+  document.getElementById('expRows').innerHTML = exp.map(g => `<div class="egrp"><h3 class="glabel">${esc(g.label)}</h3>${g.items.map(expRow).join('')}</div>`).join('');
   document.getElementById('skillGroups').innerHTML = skills.map(s => `<div><h3>${esc(s.group)}</h3><ul>${s.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
 
   const env = document.getElementById('env');
