@@ -56,26 +56,28 @@ nav small{font-size:13px;color:var(--muted)}
 .hero.opened .hint{opacity:0}
 .h-tap{display:none}
 @media(hover:none){.h-click{display:none}.h-tap{display:inline}}
-.side{z-index:6}
+.side{z-index:5}
 .side.vellum{background-color:rgba(232,234,238,.66)}
 .side.l{-webkit-mask:var(--earL) 0 0/100% 100% no-repeat;mask:var(--earL) 0 0/100% 100% no-repeat}
 .side.r{-webkit-mask:var(--earR) 0 0/100% 100% no-repeat;mask:var(--earR) 0 0/100% 100% no-repeat}
-.pocket{z-index:5;clip-path:polygon(0 37.5%,100% 37.5%,100% 100%,0 100%)}
-.seams{inset:0;z-index:7;pointer-events:none;width:100%;height:100%}
+.pocket{z-index:4;clip-path:polygon(0 37.5%,100% 37.5%,100% 100%,0 100%)}
+.flapline{transition:opacity .2s}
+.env.open .flapline{opacity:0}
+.seams{inset:0;z-index:9;pointer-events:none;width:100%;height:100%}
 .flap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.strip{position:absolute;left:27%;width:46%;top:34%;height:26%;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(252,252,250,.94);box-shadow:0 1px 2px rgba(30,40,60,.12),0 6px 14px -8px rgba(30,40,60,.25);backface-visibility:hidden;-webkit-backface-visibility:hidden;font-family:Didot,"Didot LT STD","GFS Didot","Bodoni 72",serif;font-weight:400;color:#2b2b2b;line-height:1.05;text-align:center}
+.strip{position:absolute;left:27%;width:46%;top:34%;height:26%;z-index:11;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(252,252,250,.94);box-shadow:0 1px 2px rgba(30,40,60,.12),0 6px 14px -8px rgba(30,40,60,.25);backface-visibility:hidden;-webkit-backface-visibility:hidden;font-family:Didot,"Didot LT STD","GFS Didot","Bodoni 72",serif;font-weight:400;color:#2b2b2b;line-height:1.05;text-align:center}
 .strip{transition:opacity .25s .6s}
 .env.open .strip{opacity:0;transition-delay:.12s}
 .strip b{font-weight:inherit;font-size:6.2cqw}
 .strip span{font-size:3.3cqw;margin-top:.4cqw}
-.flap{inset:0;z-index:10;transform-origin:50% 0;transition:transform .8s cubic-bezier(.5,0,.2,1),z-index 0s .4s;pointer-events:none;will-change:transform}
+.flap{inset:0;z-index:6;transform-origin:50% 0;transition:transform .8s cubic-bezier(.5,0,.2,1),z-index 0s .4s;pointer-events:none;will-change:transform}
 .env.open .flap .vellum{background-color:rgba(238,240,243,.72)}
 .flap .vellum{position:absolute;inset:0;-webkit-mask:var(--flap) 0 0/100% 100% no-repeat;mask:var(--flap) 0 0/100% 100% no-repeat;background-color:rgba(240,242,245,.68);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");background-size:180px 180px}
 .env.open .flap{transform:rotateX(180deg);z-index:2}
 
 .letter,.explore{left:5%;width:90%;top:5.5%;height:89.8%}
-.letter{z-index:4;transition:transform 1s cubic-bezier(.3,.7,.2,1);will-change:transform}
-.explore{z-index:3;transform:translateY(58.5%);transition:transform 1s cubic-bezier(.3,.7,.2,1);will-change:transform}
+.letter{z-index:8;transition:transform 1s cubic-bezier(.3,.7,.2,1);will-change:transform}
+.explore{z-index:7;transform:translateY(58.5%);transition:transform 1s cubic-bezier(.3,.7,.2,1);will-change:transform}
 .ltr{display:block;width:100%;height:100%;overflow:visible}
 .letter::before{content:"";position:absolute;inset:0;box-shadow:0 1px 3px rgba(30,40,70,.14);pointer-events:none}
 .env.rise .letter{transform:translateY(-55%)}
@@ -120,8 +122,9 @@ nav small{font-size:13px;color:var(--muted)}
     <div class="side l vellum"></div>
     <div class="side r vellum"></div>
     <div class="pocket vellum"></div>
-    <svg class="seams" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><path id="seamD" d="" fill="none" stroke="rgba(30,40,60,.11)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
-    <div class="flap"><div class="vellum"></div><div class="strip"><b>Scarlett Yu</b><span>Portfolio · 2026</span></div><svg viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><path id="flapEdge" d="" fill="none" stroke="rgba(30,40,60,.12)" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg></div>
+    <svg class="seams" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><path id="seamD" d="" fill="none" stroke="rgba(30,40,60,.13)" stroke-width="1" vector-effect="non-scaling-stroke"/><path id="flapLine" class="flapline" d="" fill="none" stroke="rgba(30,40,60,.18)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+    <div class="strip"><b>Scarlett Yu</b><span>Portfolio · 2026</span></div>
+    <div class="flap"><div class="vellum"></div><svg viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><path id="flapEdge" d="" fill="none" stroke="rgba(30,40,60,.12)" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg></div>
   </div>
   <p class="hint" aria-hidden="true"><span class="h-click">Click to open</span><span class="h-tap">Tap to open</span></p>
 </header>
@@ -184,7 +187,7 @@ footer .links a{color:#a53026;text-decoration:none;overflow-wrap:anywhere}
 footer .links a:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){section{padding:72px 20px}.about{grid-template-columns:1fr}.portrait{max-width:260px}.row{grid-template-columns:1fr;gap:4px}}
 @media(max-width:760px) and (pointer:coarse){main{padding-left:0}footer{padding:40px 20px}}
-@media(min-width:1001px) and (pointer:fine){.env{--w:min(70vw,900px,calc((100vh - 40px) * .9))}}
+@media(min-width:1001px) and (pointer:fine){.env{--w:min(60vw,760px,calc((100vh - 40px) * .76))}}
 @media(max-width:1000px) and (pointer:fine){.hero{padding-left:220px}.env{--w:min(max(calc(100vw - 260px),320px),600px)}}
 </style>
 <main>
@@ -306,6 +309,7 @@ footer .links a:hover{text-decoration:underline;text-underline-offset:4px}
     const toMask = d => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" preserveAspectRatio="none"><path d="${d}" fill="white"/></svg>`)}")`;
     for (const k in shapes) env.style.setProperty('--' + k, toMask(shapes[k]));
     document.getElementById('flapEdge').setAttribute('d', shapes.flap);
+    document.getElementById('flapLine').setAttribute('d', shapes.flap);
     document.getElementById('seamD').setAttribute('d', 'M0 0C46 18 64 60 66 118V400M600 0C554 18 536 60 534 118V400M66 150H534');
   }
 
