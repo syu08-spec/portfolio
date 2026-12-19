@@ -52,6 +52,8 @@ nav small{font-size:13px;color:var(--muted)}
 .vellum{background:rgba(232,234,238,.28);-webkit-backdrop-filter:blur(3.5px);backdrop-filter:blur(3.5px)}
 .inside{inset:0;z-index:1;background:rgba(236,238,241,.35);border-radius:2px;box-shadow:inset 0 0 0 1px rgba(30,40,60,.08),0 18px 36px -22px rgba(30,40,70,.35)}
 .side,.pocket{inset:0;pointer-events:none}
+.env.moving .vellum,.env.moving .flap .vellum{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(236,238,242,.74)}
+.env.moving .side.vellum{background:rgba(228,230,235,.66)}
 .side{z-index:6}
 .side.vellum{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(228,230,235,.62)}
 .side.l{-webkit-mask:var(--earL) 0 0/100% 100% no-repeat;mask:var(--earL) 0 0/100% 100% no-repeat}
@@ -179,6 +181,7 @@ footer .links a{color:#a53026;text-decoration:none;overflow-wrap:anywhere}
 footer .links a:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){section{padding:72px 20px}.about{grid-template-columns:1fr}.portrait{max-width:260px}.row{grid-template-columns:1fr;gap:4px}}
 @media(max-width:760px) and (pointer:coarse){main{padding-left:0}footer{padding:40px 20px}}
+@media(min-width:1001px) and (pointer:fine){.env{--w:min(62vw,800px,calc((100vh - 40px) * .86))}}
 @media(max-width:1000px) and (pointer:fine){.hero{padding-left:220px}.env{--w:min(max(calc(100vw - 260px),320px),600px)}}
 </style>
 <main>
@@ -306,22 +309,28 @@ footer .links a:hover{text-decoration:underline;text-underline-offset:4px}
   async function openEnv(){
     if (busy || opened) return;
     busy = true;
+    env.classList.add('moving');
     env.classList.add('open');
     hero.classList.add('opened');
     await wait(700);
     env.classList.add('rise');
     env.setAttribute('aria-label', '关闭信封');
+    await wait(1050);
+    env.classList.remove('moving');
     opened = true; busy = false;
   }
 
   async function reseal(){
     if (busy || !opened) return;
     busy = true;
+    env.classList.add('moving');
     env.classList.remove('rise');
     await wait(1000);
     env.classList.remove('open');
     hero.classList.remove('opened');
     env.setAttribute('aria-label', '打开信封');
+    await wait(850);
+    env.classList.remove('moving');
     opened = false; busy = false;
   }
 
