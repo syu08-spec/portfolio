@@ -171,6 +171,8 @@ section h2{font:600 clamp(32px,5vw,48px)/1.05 "Instrument Sans",sans-serif;lette
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;align-items:start}
 .portrait{aspect-ratio:4/5;background:repeating-linear-gradient(135deg,var(--line) 0 2px,transparent 2px 12px);border-radius:4px;display:grid;place-items:center;color:var(--muted);font-size:14px}
 .about .red{color:#a53026}
+.about p{text-wrap:pretty}
+@media(max-width:760px){.about p{font-size:17px}}
 .about p{margin:0 0 1em;max-width:62ch;font-size:19px}
 .work{position:relative;overflow:hidden;background:var(--line);cursor:pointer;outline-offset:3px}
 .work img{display:block;width:100%;height:100%;object-fit:cover}
@@ -222,8 +224,7 @@ footer .links a:hover{text-decoration:underline;text-underline-offset:4px}
     <div class="about">
       <div class="portrait">Photo</div>
       <div>
-        <p><span class="red">Scarlett</span> is a graphic designer based in Providence, RI, working across typography, image, and visual storytelling.</p>
-        <p>She is currently pursuing a BFA at Rhode Island School of Design (RISD).</p>
+        <p><span class="red">Scarlett</span> is a graphic designer based in Providence, RI, working across typography, image, and visual storytelling. She is currently pursuing a BFA at Rhode Island School of Design (RISD).</p>
       </div>
     </div>
   </section>
