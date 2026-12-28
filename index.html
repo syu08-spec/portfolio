@@ -180,6 +180,32 @@ section h2{font:600 clamp(32px,5vw,48px)/1.05 "Instrument Sans",sans-serif;lette
 .work:hover .info,.work:focus .info,.work:focus-within .info{opacity:1}
 .work .info b{font-size:18px;font-weight:600;color:#a53026;line-height:1.2}
 .work .info span{font-size:14px;color:var(--text);margin-top:4px}
+.work.has-page{cursor:pointer}
+.pview{position:fixed;inset:0;z-index:80;background:#fff;overflow-y:auto;opacity:0;transition:opacity .3s}
+.pview.show{opacity:1}
+body.p-open{overflow:hidden}
+.pv-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:#fff}
+.pv-brand{font:600 18px/1 "Instrument Sans",sans-serif;letter-spacing:.06em}
+.pv-close{width:44px;height:44px;border:0;background:none;color:var(--text);display:grid;place-items:center;cursor:pointer;border-radius:50%}
+.pv-close:hover,.pv-close:focus-visible{background:var(--line)}
+.pv-close:focus{outline:none}
+.pv-close svg{width:24px;height:24px}
+.pv-body{max-width:1240px;margin:0 auto;padding:8px 24px 96px}
+.pv-body figure{margin:0}
+.pv-body img{display:block;width:100%;height:auto;background:var(--line)}
+.pv-body figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.pv-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:48px;margin:56px 0 72px}
+.pv-head h1{margin:0 0 28px;font:600 clamp(32px,4.4vw,52px)/1.05 "Instrument Sans",sans-serif;letter-spacing:-.02em;color:#a53026}
+.pv-meta{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;font-size:15px}
+.pv-meta dt{color:var(--muted)}
+.pv-meta dd{margin:0}
+.pv-meta a{color:#a53026;overflow-wrap:anywhere;text-underline-offset:3px}
+.pv-text h2{margin:0 0 14px;font-size:14px;font-weight:600;color:#a53026}
+.pv-text p{margin:0 0 1.1em;font-size:18px;line-height:1.65;max-width:64ch;text-wrap:pretty}
+.pv-visit{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:10px 22px;border-radius:999px;background:var(--text);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.pv-visit:hover{background:#a53026}
+.pv-more{display:grid;gap:56px}
+@media(max-width:760px){.pv-head{grid-template-columns:1fr;gap:28px;margin:32px 0 48px}.pv-text p{font-size:16px}.pv-bar{padding:10px 16px}.pv-body{padding:4px 16px 64px}}
 .wrow{position:relative;margin-top:10px}
 .wrow:first-of-type{margin-top:0}
 .track{display:flex;gap:10px;overflow-x:auto;scroll-behavior:auto;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -255,6 +281,11 @@ footer .links a:hover{text-decoration:underline;text-underline-offset:4px}
   </ul>
 </footer>
 
+<div class="pview" id="pview" role="dialog" aria-modal="true" aria-labelledby="pvTitle" hidden>
+  <div class="pv-bar"><span class="pv-brand">YU GUO</span><button type="button" class="pv-close" id="pvClose" aria-label="Close project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <article class="pv-body" id="pvBody"></article>
+</div>
+
 <script>
 {
   const works = [
@@ -262,6 +293,23 @@ footer .links a:hover{text-decoration:underline;text-underline-offset:4px}
     {title:'Row 2', n:2, ar:'3/2', dir:-1, speed:24, items:[1,2,3,4]},
     {title:'Row 3', n:3, ar:'1/1', dir:1, speed:40, items:[1,2,3,4,5]}
   ].map((r, ri) => ({...r, items: r.items.map(k => ({title:`Project title ${ri * 5 + k}`, category:'Category', year:'2026', img:''}))}));
+  const projects = {
+    'what-object-belongs-here': {
+      title:'What Object Belongs Here', category:'Campaign', year:'2026', img:'images/wobh-cover.jpg',
+      format:'Poster series, interactive installation, website',
+      site:'https://syu08-spec.github.io/what-object-belongs-here/',
+      hero:{src:'images/wobh-posters.jpg', alt:'Four posters titled What Object Belongs Here: Box, Folder, Basket and Luggage', cap:'Poster series: Box, Folder, Basket, Luggage'},
+      statement:[
+        'What Object Belongs Here is a campaign about putting things where they belong. Its goal is to show people that organizing their belongings is more than tidiness: a little order saves time and makes everyday life more efficient.',
+        'The campaign is built around four posters: Box, Folder, Basket and Luggage. Each one pairs a container with the objects that belong inside it, from a tape measure and a teddy bear to app icons, snacks and travel essentials. The title is set in a mix of clashing letterforms, echoing the clutter the campaign asks us to sort out.',
+        'At the exhibition, the audience completes the work. Visitors pick up loose object stickers from a messy pile, decide where each one belongs, and stick it onto the matching printed poster.',
+        'The companion website brings the same experience online: visitors sort the objects and place each one into the container where it belongs.'
+      ],
+      images:[{src:'images/wobh-stickers.jpg', alt:'A pile of object stickers: app icons, clothes, a tape measure and a teddy bear', cap:'Object stickers for the on-site installation'}]
+    }
+  };
+  const firstRow = works[0].items;
+  firstRow[0] = {id:'what-object-belongs-here', ...projects['what-object-belongs-here']};
   const exp = [
     {label:'Experience', items:[
       {when:'Sep 2026 – Present', role:'Print Center Monitor', place:'Rhode Island School of Design (RISD), Providence, RI', points:[
@@ -285,7 +333,7 @@ footer .links a:hover{text-decoration:underline;text-underline-offset:4px}
     {group:'Interests', items:['Art Museums & Exhibitions','Drawing & Sketching','Film & Cinema','Video Games']}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const card = (w, n, clone) => `<article class="work" tabindex="${clone ? -1 : 0}"${clone ? ' aria-hidden="true"' : ''} aria-label="${esc(w.title)}, ${esc(w.category)}, ${esc(w.year)}"${w.img ? '' : ` style="background:hsl(220 8% ${88 - (n % 3) * 3}%)"`}>${w.img ? `<img src="${esc(w.img)}" alt="${esc(w.title)}" loading="lazy">` : ''}<div class="info"><b>${esc(w.title)}</b><span>${esc(w.category)}, ${esc(w.year)}</span></div></article>`;
+  const card = (w, n, clone) => `<article class="work${w.id ? ' has-page' : ''}"${w.id ? ` data-id="${esc(w.id)}"` : ''} tabindex="${clone ? -1 : 0}"${clone ? ' aria-hidden="true"' : ''} aria-label="${esc(w.title)}, ${esc(w.category)}, ${esc(w.year)}"${w.img ? '' : ` style="background:hsl(220 8% ${88 - (n % 3) * 3}%)"`}>${w.img ? `<img src="${esc(w.img)}" alt="${esc(w.title)}" loading="lazy">` : ''}<div class="info"><b>${esc(w.title)}</b><span>${esc(w.category)}, ${esc(w.year)}</span></div></article>`;
   document.getElementById('worksRows').innerHTML = works.map((r, i) => `<div class="wrow" aria-label="${esc(r.title)}" style="--n:${r.n};--ar:${r.ar}"><button type="button" class="wnav prev" aria-label="Previous projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="track" id="track${i}">${[0,1,2].map(k => r.items.map((w, n) => card(w, n, k !== 1)).join('')).join('')}</div><button type="button" class="wnav next" aria-label="Next projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button></div>`).join('');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rowsState = [];
@@ -399,6 +447,34 @@ footer .links a:hover{text-decoration:underline;text-underline-offset:4px}
     menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('click', e => { if (!menu.contains(e.target) && e.target !== burger) setMenu(false); });
     addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  }
+  {
+    const pv = document.getElementById('pview'), body = document.getElementById('pvBody');
+    let lastFocus = null;
+    const render = p => `<figure>${p.hero ? `<img src="${esc(p.hero.src)}" alt="${esc(p.hero.alt)}"><figcaption>${esc(p.hero.cap)}</figcaption>` : ''}</figure>
+      <div class="pv-head"><div><h1 id="pvTitle">${esc(p.title)}</h1><dl class="pv-meta"><dt>Type</dt><dd>${esc(p.category)}</dd><dt>Year</dt><dd>${esc(p.year)}</dd><dt>Work</dt><dd>${esc(p.format)}</dd>${p.site ? `<dt>Website</dt><dd><a href="${esc(p.site)}" target="_blank" rel="noopener">${esc(p.site.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a></dd>` : ''}</dl></div>
+      <div class="pv-text"><h2>Statement</h2>${p.statement.map(t => `<p>${esc(t)}</p>`).join('')}${p.site ? `<a class="pv-visit" href="${esc(p.site)}" target="_blank" rel="noopener">Visit the website</a>` : ''}</div></div>
+      <div class="pv-more">${(p.images || []).map(im => `<figure><img src="${esc(im.src)}" alt="${esc(im.alt)}" loading="lazy"><figcaption>${esc(im.cap)}</figcaption></figure>`).join('')}</div>`;
+    const open = id => {
+      const p = projects[id]; if (!p) return;
+      lastFocus = document.activeElement;
+      body.innerHTML = render(p); pv.hidden = false; pv.scrollTop = 0;
+      document.body.classList.add('p-open');
+      requestAnimationFrame(() => pv.classList.add('show'));
+      document.getElementById('pvClose').focus({preventScroll: true});
+    };
+    const close = () => {
+      if (pv.hidden) return;
+      pv.classList.remove('show'); document.body.classList.remove('p-open');
+      setTimeout(() => { pv.hidden = true; }, reduce ? 0 : 300);
+      if (lastFocus) lastFocus.focus({preventScroll: true});
+    };
+    const route = () => { const id = location.hash.slice(1); if (projects[id]) open(id); else close(); };
+    document.getElementById('worksRows').addEventListener('click', e => { const c = e.target.closest('.work[data-id]'); if (c) location.hash = c.dataset.id; });
+    document.getElementById('worksRows').addEventListener('keydown', e => { const c = e.target.closest('.work[data-id]'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); location.hash = c.dataset.id; } });
+    document.getElementById('pvClose').addEventListener('click', () => { location.hash = 'works'; });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !pv.hidden) location.hash = 'works'; });
+    addEventListener('hashchange', route); route();
   }
   const toggle = () => opened ? reseal() : openEnv();
   env.addEventListener('click', toggle);
