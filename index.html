@@ -190,22 +190,30 @@ body.p-open{overflow:hidden}
 .pv-close:hover,.pv-close:focus-visible{background:var(--line)}
 .pv-close:focus{outline:none}
 .pv-close svg{width:24px;height:24px}
-.pv-body{max-width:1240px;margin:0 auto;padding:8px 24px 96px}
-.pv-body figure{margin:0}
-.pv-body img{display:block;width:100%;height:auto;background:var(--line)}
-.pv-body figcaption{font-size:13px;color:var(--muted);margin-top:10px}
-.pv-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:48px;margin:56px 0 72px}
-.pv-head h1{margin:0 0 28px;font:600 clamp(32px,4.4vw,52px)/1.05 "Instrument Sans",sans-serif;letter-spacing:-.02em;color:#a53026}
-.pv-meta{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;font-size:15px}
+.pv-body{max-width:1320px;margin:0 auto;padding:8px 24px 72px}
+.pv-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:start}
+.pv-media{position:sticky;top:76px;width:100%;max-width:calc((100vh - 150px) * .8);justify-self:center}
+.pv-show{position:relative}
+.pv-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/5;outline-offset:4px}
+.pv-track::-webkit-scrollbar{display:none}
+.pv-slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;display:grid;place-items:center;overflow:hidden}
+.pv-slide img{width:100%;height:100%;object-fit:contain;display:block}
+.pv-arrow{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--text);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(30,40,60,.18)}
+.pv-arrow:hover{background:#fff;color:#a53026}
+.pv-arrow svg{width:20px;height:20px}
+.pv-arrow.prev{left:14px}.pv-arrow.next{right:14px}
+.pv-cap{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:13px;color:var(--muted)}
+.pv-text h1{margin:12px 0 24px;font:600 clamp(32px,3.6vw,48px)/1.05 "Instrument Sans",sans-serif;letter-spacing:-.02em;color:#a53026}
+.pv-meta{margin:0 0 36px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;font-size:15px}
 .pv-meta dt{color:var(--muted)}
 .pv-meta dd{margin:0}
 .pv-meta a{color:#a53026;overflow-wrap:anywhere;text-underline-offset:3px}
-.pv-text h2{margin:0 0 14px;font-size:14px;font-weight:600;color:#a53026}
-.pv-text p{margin:0 0 1.1em;font-size:18px;line-height:1.65;max-width:64ch;text-wrap:pretty}
+.pv-text h2{margin:0 0 12px;font-size:14px;font-weight:600;color:#a53026}
+.pv-text p{margin:0 0 1.1em;font-size:17px;line-height:1.65;max-width:62ch;text-wrap:pretty}
 .pv-visit{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:10px 22px;border-radius:999px;background:var(--text);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
 .pv-visit:hover{background:#a53026}
-.pv-more{display:grid;gap:56px}
-@media(max-width:760px){.pv-head{grid-template-columns:1fr;gap:28px;margin:32px 0 48px}.pv-text p{font-size:16px}.pv-bar{padding:10px 16px}.pv-body{padding:4px 16px 64px}}
+@media(max-width:900px){.pv-grid{grid-template-columns:1fr;gap:28px}.pv-media{position:static;max-width:none}.pv-text p{font-size:16px}}
+@media(max-width:760px){.pv-bar{padding:10px 16px}.pv-body{padding:4px 16px 64px}.pv-arrow{width:40px;height:40px;margin-top:-20px}.pv-arrow.prev{left:8px}.pv-arrow.next{right:8px}}
 .wrow{position:relative;margin-top:10px}
 .wrow:first-of-type{margin-top:0}
 .track{display:flex;gap:10px;overflow-x:auto;scroll-behavior:auto;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -298,14 +306,20 @@ footer .links a:hover{text-decoration:underline;text-underline-offset:4px}
       title:'What Object Belongs Here', category:'Campaign', year:'2026', img:'images/wobh-cover.jpg',
       format:'Poster series, interactive installation, website',
       site:'https://syu08-spec.github.io/what-object-belongs-here/',
-      hero:{src:'images/wobh-posters.jpg', alt:'Four posters titled What Object Belongs Here: Box, Folder, Basket and Luggage', cap:'Poster series: Box, Folder, Basket, Luggage'},
+      slides:[
+        {src:'images/wobh-box.jpg', alt:'Box poster from What Object Belongs Here', cap:'Box', bg:'#e9e6e1'},
+        {src:'images/wobh-folder.jpg', alt:'Folder poster from What Object Belongs Here', cap:'Folder', bg:'#e9e6e1'},
+        {src:'images/wobh-basket.jpg', alt:'Basket poster from What Object Belongs Here', cap:'Basket', bg:'#e9e6e1'},
+        {src:'images/wobh-luggage.jpg', alt:'Luggage poster from What Object Belongs Here', cap:'Luggage', bg:'#e9e6e1'},
+        {src:'images/wobh-stickers.jpg', alt:'A pile of object stickers: app icons, clothes, a tape measure and a teddy bear', cap:'Object stickers for the on-site installation', bg:'#fafafa'},
+        {src:'images/wobh-posters.jpg', alt:'The four posters side by side: Box, Folder, Basket and Luggage', cap:'The full poster series', bg:'#e9e6e1'}
+      ],
       statement:[
         'What Object Belongs Here is a campaign about putting things where they belong. Its goal is to show people that organizing their belongings is more than tidiness: a little order saves time and makes everyday life more efficient.',
         'The campaign is built around four posters: Box, Folder, Basket and Luggage. Each one pairs a container with the objects that belong inside it, from a tape measure and a teddy bear to app icons, snacks and travel essentials. The title is set in a mix of clashing letterforms, echoing the clutter the campaign asks us to sort out.',
         'At the exhibition, the audience completes the work. Visitors pick up loose object stickers from a messy pile, decide where each one belongs, and stick it onto the matching printed poster.',
         'The companion website brings the same experience online: visitors sort the objects and place each one into the container where it belongs.'
-      ],
-      images:[{src:'images/wobh-stickers.jpg', alt:'A pile of object stickers: app icons, clothes, a tape measure and a teddy bear', cap:'Object stickers for the on-site installation'}]
+      ]
     }
   };
   const firstRow = works[0].items;
@@ -451,14 +465,39 @@ footer .links a:hover{text-decoration:underline;text-underline-offset:4px}
   {
     const pv = document.getElementById('pview'), body = document.getElementById('pvBody');
     let lastFocus = null;
-    const render = p => `<figure>${p.hero ? `<img src="${esc(p.hero.src)}" alt="${esc(p.hero.alt)}"><figcaption>${esc(p.hero.cap)}</figcaption>` : ''}</figure>
-      <div class="pv-head"><div><h1 id="pvTitle">${esc(p.title)}</h1><dl class="pv-meta"><dt>Type</dt><dd>${esc(p.category)}</dd><dt>Year</dt><dd>${esc(p.year)}</dd><dt>Work</dt><dd>${esc(p.format)}</dd>${p.site ? `<dt>Website</dt><dd><a href="${esc(p.site)}" target="_blank" rel="noopener">${esc(p.site.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a></dd>` : ''}</dl></div>
-      <div class="pv-text"><h2>Statement</h2>${p.statement.map(t => `<p>${esc(t)}</p>`).join('')}${p.site ? `<a class="pv-visit" href="${esc(p.site)}" target="_blank" rel="noopener">Visit the website</a>` : ''}</div></div>
-      <div class="pv-more">${(p.images || []).map(im => `<figure><img src="${esc(im.src)}" alt="${esc(im.alt)}" loading="lazy"><figcaption>${esc(im.cap)}</figcaption></figure>`).join('')}</div>`;
+    const chev = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+    const render = p => `<div class="pv-grid">
+      <div class="pv-media">
+        <div class="pv-show">
+          <div class="pv-track" id="pvTrack" tabindex="0" aria-label="Project images">${p.slides.map((sl, i) => `<figure class="pv-slide" style="background:${esc(sl.bg)}"><img src="${esc(sl.src)}" alt="${esc(sl.alt)}"${i ? ' loading="lazy"' : ''}></figure>`).join('')}</div>
+          <button type="button" class="pv-arrow prev" id="pvPrev" aria-label="Previous image">${chev('M15 18l-6-6 6-6')}</button>
+          <button type="button" class="pv-arrow next" id="pvNext" aria-label="Next image">${chev('M9 18l6-6-6-6')}</button>
+        </div>
+        <div class="pv-cap"><span id="pvCap">${esc(p.slides[0].cap)}</span><span id="pvCount">1 / ${p.slides.length}</span></div>
+      </div>
+      <div class="pv-text">
+        <h1 id="pvTitle">${esc(p.title)}</h1>
+        <dl class="pv-meta"><dt>Type</dt><dd>${esc(p.category)}</dd><dt>Year</dt><dd>${esc(p.year)}</dd><dt>Work</dt><dd>${esc(p.format)}</dd>${p.site ? `<dt>Website</dt><dd><a href="${esc(p.site)}" target="_blank" rel="noopener">${esc(p.site.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a></dd>` : ''}</dl>
+        <h2>Statement</h2>${p.statement.map(t => `<p>${esc(t)}</p>`).join('')}
+        ${p.site ? `<a class="pv-visit" href="${esc(p.site)}" target="_blank" rel="noopener">Visit the website</a>` : ''}
+      </div></div>`;
+    const wireShow = p => {
+      const tr = document.getElementById('pvTrack'), n = p.slides.length;
+      const cap = document.getElementById('pvCap'), cnt = document.getElementById('pvCount');
+      const prev = document.getElementById('pvPrev'), next = document.getElementById('pvNext');
+      let idx = 0, st = 0, prog = 0;
+      const show = i => { cap.textContent = p.slides[i].cap; cnt.textContent = `${i + 1} / ${n}`; };
+      const go = i => { idx = (i + n) % n; prog = performance.now() + 700; tr.children[idx].scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'nearest', inline: 'start'}); show(idx); };
+      const cur = () => idx;
+      tr.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => { if (performance.now() < prog) return; idx = Math.min(n - 1, Math.max(0, Math.round(tr.scrollLeft / tr.clientWidth))); show(idx); }, 120); }, {passive: true});
+      prev.addEventListener('click', () => go(cur() - 1));
+      next.addEventListener('click', () => go(cur() + 1));
+      pv.onkeydown = e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); } };
+    };
     const open = id => {
       const p = projects[id]; if (!p) return;
       lastFocus = document.activeElement;
-      body.innerHTML = render(p); pv.hidden = false; pv.scrollTop = 0;
+      body.innerHTML = render(p); pv.hidden = false; pv.scrollTop = 0; wireShow(p);
       document.body.classList.add('p-open');
       requestAnimationFrame(() => pv.classList.add('show'));
       document.getElementById('pvClose').focus({preventScroll: true});
