@@ -191,18 +191,15 @@ body.p-open{overflow:hidden}
 .pv-close:focus{outline:none}
 .pv-close svg{width:24px;height:24px}
 .pv-body{max-width:1320px;margin:0 auto;padding:8px 24px 72px}
-.pv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
-.pv-media{position:sticky;top:96px;width:100%;max-width:min(460px,calc((100vh - 240px) * .8));justify-self:center}
-.pv-show{position:relative}
-.pv-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/5;outline-offset:4px}
-.pv-track::-webkit-scrollbar{display:none}
-.pv-slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;display:grid;place-items:center;overflow:hidden}
-.pv-slide img{width:100%;height:100%;object-fit:contain;display:block}
-.pv-arrow{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--text);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(30,40,60,.18)}
-.pv-arrow:hover{background:#fff;color:#a53026}
-.pv-arrow svg{width:20px;height:20px}
-.pv-arrow.prev{left:14px}.pv-arrow.next{right:14px}
-.pv-cap{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:13px;color:var(--muted)}
+.pv-grid{display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,1.85fr);gap:56px;align-items:start}
+.pv-text{position:sticky;top:84px}
+.pv-gal{display:grid;grid-template-columns:1fr 1fr;gap:28px 16px}
+.pv-fig{grid-column:1/-1;margin:0}
+.pv-fig.half{grid-column:auto}
+.pv-fig img,.pv-fig video{display:block;width:100%;height:auto}
+.pv-fig.half img{aspect-ratio:4/5;object-fit:cover}
+.pv-fig video{aspect-ratio:1600/874;background:#fff;border:1px solid var(--line)}
+.pv-fig figcaption{margin-top:10px;font-size:13px;color:var(--muted)}
 .pv-text h1{margin:12px 0 24px;font:600 clamp(32px,3.6vw,48px)/1.05 "Instrument Sans",sans-serif;letter-spacing:-.02em;color:#a53026}
 .pv-meta{margin:0 0 36px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;font-size:15px}
 .pv-meta dt{color:var(--muted)}
@@ -212,12 +209,9 @@ body.p-open{overflow:hidden}
 .pv-text p{margin:0 0 1.1em;font-size:17px;line-height:1.65;max-width:62ch;text-wrap:pretty}
 .pv-visit{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:10px 22px;border-radius:999px;background:var(--text);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
 .pv-visit:hover{background:#a53026}
-.pv-site{margin-top:88px}
-.pv-site h2{margin:0 0 14px;font-size:14px;font-weight:600;color:#a53026}
-.pv-site video{display:block;width:100%;height:auto;aspect-ratio:1600/874;background:#fff;border:1px solid var(--line)}
-.pv-site p{margin:12px 0 0;font-size:13px;color:var(--muted)}
-@media(max-width:900px){.pv-grid{grid-template-columns:1fr;gap:28px}.pv-media{position:static;max-width:min(420px,100%)}.pv-site{margin-top:56px}.pv-text p{font-size:16px}}
-@media(max-width:760px){.pv-bar{padding:10px 16px}.pv-body{padding:4px 16px 64px}.pv-arrow{width:40px;height:40px;margin-top:-20px}.pv-arrow.prev{left:8px}.pv-arrow.next{right:8px}}
+.pv-text p{font-size:16px}
+@media(max-width:900px){.pv-grid{grid-template-columns:1fr;gap:40px}.pv-text{position:static}}
+@media(max-width:760px){.pv-bar{padding:10px 16px}.pv-body{padding:4px 16px 64px}.pv-gal{grid-template-columns:1fr;gap:24px}}
 .wrow{position:relative;margin-top:10px}
 .wrow:first-of-type{margin-top:0}
 .track{display:flex;gap:10px;overflow-x:auto;scroll-behavior:auto;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -310,12 +304,12 @@ footer .links a:hover{text-decoration:underline;text-underline-offset:4px}
       title:'What Object Belongs Here', category:'Campaign', year:'2026', img:'images/wobh-cover.jpg?v=3',
       format:'Poster series, interactive installation, website',
       site:'https://syu08-spec.github.io/what-object-belongs-here/',
-      video:{src:'images/wobh-site.mp4', poster:'images/wobh-site.jpg', cap:'Visitors drag each object into the container where it belongs, then open a container to look inside.'},
       slides:[
-        {src:'images/wobh-basket.jpg?v=2', alt:'Basket poster from What Object Belongs Here', cap:'Basket', bg:'#e6e3de'},
-        {src:'images/wobh-box.jpg?v=2', alt:'Box poster from What Object Belongs Here', cap:'Box', bg:'#e6e3de'},
-        {src:'images/wobh-folder.jpg?v=2', alt:'Folder poster from What Object Belongs Here', cap:'Folder', bg:'#e6e3de'},
-        {src:'images/wobh-luggage.jpg?v=2', alt:'Luggage poster from What Object Belongs Here', cap:'Luggage', bg:'#e6e3de'},
+        {src:'images/wobh-basket.jpg?v=2', alt:'Basket poster from What Object Belongs Here', cap:'Basket', bg:'#e6e3de', half:true},
+        {src:'images/wobh-box.jpg?v=2', alt:'Box poster from What Object Belongs Here', cap:'Box', bg:'#e6e3de', half:true},
+        {src:'images/wobh-folder.jpg?v=2', alt:'Folder poster from What Object Belongs Here', cap:'Folder', bg:'#e6e3de', half:true},
+        {src:'images/wobh-luggage.jpg?v=2', alt:'Luggage poster from What Object Belongs Here', cap:'Luggage', bg:'#e6e3de', half:true},
+        {video:'images/wobh-site.mp4', poster:'images/wobh-site.jpg', cap:'The website: drag each object into the container where it belongs, then open a container to look inside.'},
         {src:'images/wobh-stickers.jpg', alt:'A pile of object stickers: app icons, clothes, a tape measure and a teddy bear', cap:'Object stickers for the on-site installation', bg:'#fafafa'},
         {src:'images/wobh-posters.jpg', alt:'The four posters side by side: Box, Folder, Basket and Luggage', cap:'The full poster series', bg:'#e9e6e1'}
       ],
@@ -471,39 +465,24 @@ footer .links a:hover{text-decoration:underline;text-underline-offset:4px}
     const pv = document.getElementById('pview'), body = document.getElementById('pvBody');
     let lastFocus = null;
     const chev = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+    const fig = (sl, i) => sl.video
+      ? `<figure class="pv-fig"><video src="${esc(sl.video)}" poster="${esc(sl.poster)}" muted loop playsinline preload="metadata"${reduce ? ' controls' : ''}></video><figcaption>${esc(sl.cap)}</figcaption></figure>`
+      : `<figure class="pv-fig${sl.half ? ' half' : ''}"><img src="${esc(sl.src)}" alt="${esc(sl.alt)}"${i > 1 ? ' loading="lazy"' : ''} style="background:${esc(sl.bg)}"><figcaption>${esc(sl.cap)}</figcaption></figure>`;
     const render = p => `<div class="pv-grid">
-      <div class="pv-media">
-        <div class="pv-show">
-          <div class="pv-track" id="pvTrack" tabindex="0" aria-label="Project images">${p.slides.map((sl, i) => `<figure class="pv-slide" style="background:${esc(sl.bg)}"><img src="${esc(sl.src)}" alt="${esc(sl.alt)}"${i ? ' loading="lazy"' : ''}></figure>`).join('')}</div>
-          <button type="button" class="pv-arrow prev" id="pvPrev" aria-label="Previous image">${chev('M15 18l-6-6 6-6')}</button>
-          <button type="button" class="pv-arrow next" id="pvNext" aria-label="Next image">${chev('M9 18l6-6-6-6')}</button>
-        </div>
-        <div class="pv-cap"><span id="pvCap">${esc(p.slides[0].cap)}</span><span id="pvCount">1 / ${p.slides.length}</span></div>
-      </div>
-      <div class="pv-text">
+      <div class="pv-text" id="pvText">
         <h1 id="pvTitle">${esc(p.title)}</h1>
         <dl class="pv-meta"><dt>Type</dt><dd>${esc(p.category)}</dd><dt>Year</dt><dd>${esc(p.year)}</dd><dt>Work</dt><dd>${esc(p.format)}</dd>${p.site ? `<dt>Website</dt><dd><a href="${esc(p.site)}" target="_blank" rel="noopener">${esc(p.site.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a></dd>` : ''}</dl>
         <h2>Statement</h2>${p.statement.map(t => `<p>${esc(t)}</p>`).join('')}
         ${p.site ? `<a class="pv-visit" href="${esc(p.site)}" target="_blank" rel="noopener">Visit the website</a>` : ''}
-      </div></div>${p.video ? `<div class="pv-site"><h2>Website</h2><video src="${esc(p.video.src)}" poster="${esc(p.video.poster)}" muted loop playsinline preload="metadata"${reduce ? ' controls' : ' autoplay'}></video><p>${esc(p.video.cap)}</p></div>` : ''}`;
-    const wireShow = p => {
-      const tr = document.getElementById('pvTrack'), n = p.slides.length;
-      const cap = document.getElementById('pvCap'), cnt = document.getElementById('pvCount');
-      const prev = document.getElementById('pvPrev'), next = document.getElementById('pvNext');
-      let idx = 0, st = 0, prog = 0;
-      const show = i => { cap.textContent = p.slides[i].cap; cnt.textContent = `${i + 1} / ${n}`; };
-      const go = i => { idx = (i + n) % n; prog = performance.now() + 700; tr.children[idx].scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'nearest', inline: 'start'}); show(idx); };
-      const cur = () => idx;
-      tr.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => { if (performance.now() < prog) return; idx = Math.min(n - 1, Math.max(0, Math.round(tr.scrollLeft / tr.clientWidth))); show(idx); }, 120); }, {passive: true});
-      prev.addEventListener('click', () => go(cur() - 1));
-      next.addEventListener('click', () => go(cur() + 1));
-      pv.onkeydown = e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); } };
-    };
+      </div>
+      <div class="pv-gal">${p.slides.map(fig).join('')}</div></div>`;
+    const fitText = () => { const t = document.getElementById('pvText'); if (t) t.style.top = Math.min(84, innerHeight - t.offsetHeight - 40) + 'px'; };
+    addEventListener('resize', fitText);
     const open = id => {
       const p = projects[id]; if (!p) return;
       lastFocus = document.activeElement;
-      body.innerHTML = render(p); pv.hidden = false; pv.scrollTop = 0; wireShow(p);
-      const vid = body.querySelector('.pv-site video'); if (vid && !reduce) { vid.muted = true; vid.play().catch(() => { vid.controls = true; }); }
+      body.innerHTML = render(p); pv.hidden = false; pv.scrollTop = 0; fitText();
+      const vid = body.querySelector('.pv-fig video'); if (vid && !reduce) { vid.muted = true; vid.play().catch(() => { vid.controls = true; }); }
       document.body.classList.add('p-open');
       requestAnimationFrame(() => pv.classList.add('show'));
       document.getElementById('pvClose').focus({preventScroll: true});
