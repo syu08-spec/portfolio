@@ -197,6 +197,8 @@ body.p-open{overflow:hidden}
 .pv-text{position:sticky;top:84px}
 .pv-gal{display:grid;grid-template-columns:1fr 1fr;gap:14px 8px}
 .pv-fig{grid-column:1/-1;margin:0}
+.pv-fig.half{grid-column:auto}
+.pv-fig.pad img{padding:3% 14%;box-sizing:border-box}
 .pv-cyc{position:relative;aspect-ratio:4/3;max-height:calc(100vh - 280px);width:100%;background:#fff}
 .pv-fig .pv-cyc img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .pv-cyc img.off{visibility:hidden}
@@ -318,10 +320,32 @@ footer .links a:hover{text-decoration:underline;text-underline-offset:4px}
         'The campaign is built around four posters: Box, Folder, Basket and Luggage. Each one pairs a container with the objects that belong inside it.',
         'At the exhibition, the audience completes the work. Visitors pick up object stickers from a messy pile, decide where each one belongs and stick it onto the matching poster. The website brings the same experience online, letting anyone sort the objects into their containers.'
       ]
+    },
+    'liquid-emotion': {
+      title:'Liquid Emotion', category:'Typeface design, Branding', year:'2025', img:'images/le-cover.jpg',
+      format:'Typeface, emotive characters, poster, cube game, packaging',
+      slides:[
+        {src:'images/le-cover.jpg', alt:'A hand stacking printed cubes next to an open, colorful Liquid Emotion box', cap:'Liquid Emotion cube set and packaging', bg:'#f4f4f2'},
+        {src:'images/le-word.jpg', alt:'The words Liquid Emotion set in a multicolored rounded modular typeface', cap:'Wordmark', bg:'#fff', pad:true},
+        {src:'images/le-type.jpg', alt:'Upper and lower case alphabet of the Liquid Emotion typeface', cap:'Typeface design', bg:'#fff', pad:true},
+        {src:'images/le-inspo.jpg', alt:'A grid of twelve expressive self-portraits', cap:'Inspiration: facial expressions', bg:'#fff', half:true},
+        {src:'images/le-modular.jpg', alt:'Eight rounded outline shapes extracted as modules', cap:'Modular graphics extraction', bg:'#fff', half:true},
+        {src:'images/le-chars.jpg', alt:'Six emotive characters labelled Fresh, Pure, Melancholy, Energetic, Uneasy and Noise', cap:'Emotive characters', bg:'#fff', half:true},
+        {src:'images/le-poster.jpg', alt:'Poster combining the six characters in colored panels with the Liquid Emotion title', cap:'Poster: emotions of high school students', bg:'#fff', half:true},
+        {src:'images/le-photo.jpg', alt:'A hand picking up a printed cube from a stack of cubes with character graphics', cap:'Interactive cubes', bg:'#f4f4f2'},
+        {src:'images/le-box1.jpg', alt:'The open box with cubes and the printed character card inside', cap:'Box interior', bg:'#f4f4f2', half:true},
+        {src:'images/le-box2.jpg', alt:'The closed box with the Liquid Emotion title printed on the lid', cap:'Box lid', bg:'#f4f4f2', half:true}
+      ],
+      statement:[
+        'Liquid Emotion captures the fluidity of adolescents\u2019 emotions and identities, showing their journeys in constructing their personal identities and narrating their transformations.',
+        'Starting from a series of expressive self-portraits, the project extracts a set of rounded modular shapes. These modules build a custom typeface and six emotive characters: Fresh, Pure, Melancholy, Energetic, Uneasy and Noise.',
+        'Combining modular design, emotive characters, interactive formats and coming-of-age stories, the project brings the characters together in a poster and a set of printed cubes packed in a matching box, exploring the richness of young people\u2019s inner emotional world.'
+      ]
     }
   };
   const firstRow = works[0].items;
   firstRow[0] = {id:'what-object-belongs-here', ...projects['what-object-belongs-here']};
+  firstRow[1] = {id:'liquid-emotion', ...projects['liquid-emotion']};
   const exp = [
     {label:'Experience', items:[
       {when:'Sep 2026 – Present', role:'Print Center Monitor', place:'Rhode Island School of Design (RISD), Providence, RI', points:[
@@ -468,7 +492,7 @@ footer .links a:hover{text-decoration:underline;text-underline-offset:4px}
       ? `<figure class="pv-fig"><div class="pv-cyc">${sl.cycle.map((f, j) => `<img src="${esc(f.src)}" alt="${esc(f.alt)}"${j ? ' class="off"' : ''}>`).join('')}</div><figcaption>${esc(sl.cap)}: <span class="pv-cyc-name">${esc(sl.cycle[0].cap)}</span></figcaption></figure>`
       : sl.video
       ? `<figure class="pv-fig"><video src="${esc(sl.video)}" poster="${esc(sl.poster)}" muted loop playsinline preload="metadata"${reduce ? ' controls' : ''}></video><figcaption>${esc(sl.cap)}</figcaption></figure>`
-      : `<figure class="pv-fig${sl.half ? ' half' : ''}"><img src="${esc(sl.src)}" alt="${esc(sl.alt)}"${i > 1 ? ' loading="lazy"' : ''} style="background:${esc(sl.bg)}"><figcaption>${esc(sl.cap)}</figcaption></figure>`;
+      : `<figure class="pv-fig${sl.half ? ' half' : ''}${sl.pad ? ' pad' : ''}"><img src="${esc(sl.src)}" alt="${esc(sl.alt)}"${i > 1 ? ' loading="lazy"' : ''} style="background:${esc(sl.bg)}"><figcaption>${esc(sl.cap)}</figcaption></figure>`;
     const render = p => `<div class="pv-grid">
       <div class="pv-text" id="pvText">
         <h1 id="pvTitle">${esc(p.title)}</h1>
