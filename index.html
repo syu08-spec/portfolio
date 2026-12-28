@@ -195,9 +195,10 @@ body.p-open{overflow:hidden}
 .pv-text{position:sticky;top:84px}
 .pv-gal{display:grid;grid-template-columns:1fr 1fr;gap:14px 8px}
 .pv-fig{grid-column:1/-1;margin:0}
-.pv-fig.half{grid-column:auto}
+.pv-cyc{position:relative;aspect-ratio:5/4;background:#e6e3de}
+.pv-cyc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pv-cyc img.off{visibility:hidden}
 .pv-fig img,.pv-fig video{display:block;width:100%;height:auto}
-.pv-fig.half img{aspect-ratio:4/5;object-fit:cover}
 .pv-fig video{aspect-ratio:1600/874;background:#fff;border:1px solid var(--line)}
 .pv-fig figcaption{margin-top:6px;font-size:13px;color:var(--muted)}
 .pv-text h1{margin:12px 0 24px;font:600 clamp(32px,3.6vw,48px)/1.05 "Instrument Sans",sans-serif;letter-spacing:-.02em;color:#a53026}
@@ -305,10 +306,7 @@ footer .links a:hover{text-decoration:underline;text-underline-offset:4px}
       format:'Poster series, interactive installation, website',
       site:'https://syu08-spec.github.io/what-object-belongs-here/',
       slides:[
-        {src:'images/wobh-basket.jpg?v=2', alt:'Basket poster from What Object Belongs Here', cap:'Basket', bg:'#e6e3de', half:true},
-        {src:'images/wobh-box.jpg?v=2', alt:'Box poster from What Object Belongs Here', cap:'Box', bg:'#e6e3de', half:true},
-        {src:'images/wobh-folder.jpg?v=2', alt:'Folder poster from What Object Belongs Here', cap:'Folder', bg:'#e6e3de', half:true},
-        {src:'images/wobh-luggage.jpg?v=2', alt:'Luggage poster from What Object Belongs Here', cap:'Luggage', bg:'#e6e3de', half:true},
+        {cycle:['basket','box','folder','luggage'].map(k => ({src:`images/wobh-${k}-wide.jpg`, cap:k[0].toUpperCase() + k.slice(1), alt:`${k[0].toUpperCase() + k.slice(1)} poster from What Object Belongs Here`})), cap:'Poster series'},
         {video:'images/wobh-site.mp4', poster:'images/wobh-site.jpg', cap:'The website: drag each object into the container where it belongs, then open a container to look inside.'},
         {src:'images/wobh-stickers.jpg', alt:'A pile of object stickers: app icons, clothes, a tape measure and a teddy bear', cap:'Object stickers for the on-site installation', bg:'#fafafa'},
         {src:'images/wobh-posters.jpg', alt:'The four posters side by side: Box, Folder, Basket and Luggage', cap:'The full poster series', bg:'#e9e6e1'}
@@ -465,7 +463,9 @@ footer .links a:hover{text-decoration:underline;text-underline-offset:4px}
     const pv = document.getElementById('pview'), body = document.getElementById('pvBody');
     let lastFocus = null;
     const chev = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
-    const fig = (sl, i) => sl.video
+    const fig = (sl, i) => sl.cycle
+      ? `<figure class="pv-fig"><div class="pv-cyc">${sl.cycle.map((f, j) => `<img src="${esc(f.src)}" alt="${esc(f.alt)}"${j ? ' class="off"' : ''}>`).join('')}</div><figcaption>${esc(sl.cap)}: <span class="pv-cyc-name">${esc(sl.cycle[0].cap)}</span></figcaption></figure>`
+      : sl.video
       ? `<figure class="pv-fig"><video src="${esc(sl.video)}" poster="${esc(sl.poster)}" muted loop playsinline preload="metadata"${reduce ? ' controls' : ''}></video><figcaption>${esc(sl.cap)}</figcaption></figure>`
       : `<figure class="pv-fig${sl.half ? ' half' : ''}"><img src="${esc(sl.src)}" alt="${esc(sl.alt)}"${i > 1 ? ' loading="lazy"' : ''} style="background:${esc(sl.bg)}"><figcaption>${esc(sl.cap)}</figcaption></figure>`;
     const render = p => `<div class="pv-grid">
@@ -476,18 +476,21 @@ footer .links a:hover{text-decoration:underline;text-underline-offset:4px}
         ${p.site ? `<a class="pv-visit" href="${esc(p.site)}" target="_blank" rel="noopener">Visit the website</a>` : ''}
       </div>
       <div class="pv-gal">${p.slides.map(fig).join('')}</div></div>`;
+    let cycT = 0;
+    const startCycle = () => { clearInterval(cycT); const c = body.querySelector('.pv-cyc'); if (!c || reduce) return; const ims = [...c.children], nm = c.parentNode.querySelector('.pv-cyc-name'), caps = projects[location.hash.slice(1)]?.slides.find(x => x.cycle)?.cycle || []; let k = 0;
+      cycT = setInterval(() => { ims[k].classList.add('off'); k = (k + 1) % ims.length; ims[k].classList.remove('off'); if (caps[k]) nm.textContent = caps[k].cap; }, 900); };
     const fitText = () => { const t = document.getElementById('pvText'); if (t) t.style.top = Math.min(84, innerHeight - t.offsetHeight - 40) + 'px'; };
     addEventListener('resize', fitText);
     const open = id => {
       const p = projects[id]; if (!p) return;
       lastFocus = document.activeElement;
-      body.innerHTML = render(p); pv.hidden = false; pv.scrollTop = 0; fitText();
+      body.innerHTML = render(p); pv.hidden = false; pv.scrollTop = 0; fitText(); startCycle();
       const vid = body.querySelector('.pv-fig video'); if (vid && !reduce) { vid.muted = true; vid.play().catch(() => { vid.controls = true; }); }
       document.body.classList.add('p-open');
       requestAnimationFrame(() => pv.classList.add('show'));
       document.getElementById('pvClose').focus({preventScroll: true});
     };
-    const close = () => {
+    const close = () => { clearInterval(cycT);
       if (pv.hidden) return;
       pv.classList.remove('show'); document.body.classList.remove('p-open');
       setTimeout(() => { pv.hidden = true; }, reduce ? 0 : 300);
