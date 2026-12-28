@@ -181,6 +181,8 @@ section h2{font:600 clamp(32px,5vw,48px)/1.05 "Instrument Sans",sans-serif;lette
 .work .info b{font-size:18px;font-weight:600;color:#a53026;line-height:1.2}
 .work .info span{font-size:14px;color:var(--text);margin-top:4px}
 .work.has-page{cursor:pointer}
+.work.contain{background:#fff}
+.work.contain img{object-fit:contain;padding:4%;box-sizing:border-box}
 .pview{position:fixed;inset:0;z-index:80;background:#fff;overflow-y:auto;opacity:0;transition:opacity .3s}
 .pview.show{opacity:1}
 body.p-open{overflow:hidden}
@@ -302,7 +304,7 @@ footer .links a:hover{text-decoration:underline;text-underline-offset:4px}
   ].map((r, ri) => ({...r, items: r.items.map(k => ({title:`Project title ${ri * 5 + k}`, category:'Category', year:'2026', img:''}))}));
   const projects = {
     'what-object-belongs-here': {
-      title:'What Object Belongs Here', category:'Campaign', year:'2026', img:'images/wobh-cover.jpg?v=3',
+      title:'What Object Belongs Here', category:'Campaign', year:'2026', img:'images/wobh-posters.webp?v=3', fit:'contain',
       format:'Poster series, interactive installation, website',
       site:'https://syu08-spec.github.io/what-object-belongs-here/',
       slides:[
@@ -342,7 +344,7 @@ footer .links a:hover{text-decoration:underline;text-underline-offset:4px}
     {group:'Interests', items:['Art Museums & Exhibitions','Drawing & Sketching','Film & Cinema','Video Games']}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const card = (w, n, clone) => `<article class="work${w.id ? ' has-page' : ''}"${w.id ? ` data-id="${esc(w.id)}"` : ''} tabindex="${clone ? -1 : 0}"${clone ? ' aria-hidden="true"' : ''} aria-label="${esc(w.title)}, ${esc(w.category)}, ${esc(w.year)}"${w.img ? '' : ` style="background:hsl(220 8% ${88 - (n % 3) * 3}%)"`}>${w.img ? `<img src="${esc(w.img)}" alt="${esc(w.title)}" loading="lazy">` : ''}<div class="info"><b>${esc(w.title)}</b><span>${esc(w.category)}, ${esc(w.year)}</span></div></article>`;
+  const card = (w, n, clone) => `<article class="work${w.id ? ' has-page' : ''}${w.fit === 'contain' ? ' contain' : ''}"${w.id ? ` data-id="${esc(w.id)}"` : ''} tabindex="${clone ? -1 : 0}"${clone ? ' aria-hidden="true"' : ''} aria-label="${esc(w.title)}, ${esc(w.category)}, ${esc(w.year)}"${w.img ? '' : ` style="background:hsl(220 8% ${88 - (n % 3) * 3}%)"`}>${w.img ? `<img src="${esc(w.img)}" alt="${esc(w.title)}" loading="lazy">` : ''}<div class="info"><b>${esc(w.title)}</b><span>${esc(w.category)}, ${esc(w.year)}</span></div></article>`;
   document.getElementById('worksRows').innerHTML = works.map((r, i) => `<div class="wrow" aria-label="${esc(r.title)}" style="--n:${r.n};--ar:${r.ar}"><button type="button" class="wnav prev" aria-label="Previous projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="track" id="track${i}">${[0,1,2].map(k => r.items.map((w, n) => card(w, n, k !== 1)).join('')).join('')}</div><button type="button" class="wnav next" aria-label="Next projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button></div>`).join('');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rowsState = [];
