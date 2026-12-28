@@ -195,8 +195,8 @@ body.p-open{overflow:hidden}
 .pv-text{position:sticky;top:84px}
 .pv-gal{display:grid;grid-template-columns:1fr 1fr;gap:14px 8px}
 .pv-fig{grid-column:1/-1;margin:0}
-.pv-cyc{position:relative;aspect-ratio:5/4;background:#e6e3de}
-.pv-cyc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pv-cyc{position:relative;aspect-ratio:1/1;max-height:calc(100vh - 140px);width:100%;background:#fff}
+.pv-fig .pv-cyc img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .pv-cyc img.off{visibility:hidden}
 .pv-fig img,.pv-fig video{display:block;width:100%;height:auto}
 .pv-fig video{aspect-ratio:1600/874;background:#fff;border:1px solid var(--line)}
@@ -306,7 +306,7 @@ footer .links a:hover{text-decoration:underline;text-underline-offset:4px}
       format:'Poster series, interactive installation, website',
       site:'https://syu08-spec.github.io/what-object-belongs-here/',
       slides:[
-        {cycle:['basket','box','folder','luggage'].map(k => ({src:`images/wobh-${k}-wide.jpg?v=2`, cap:k[0].toUpperCase() + k.slice(1), alt:`${k[0].toUpperCase() + k.slice(1)} poster from What Object Belongs Here`})), cap:'Poster series'},
+        {cycle:['basket','box','folder','luggage'].map(k => ({src:`images/wobh-${k}-poster.jpg`, cap:k[0].toUpperCase() + k.slice(1), alt:`${k[0].toUpperCase() + k.slice(1)} poster from What Object Belongs Here`})), cap:'Poster series'},
         {video:'images/wobh-site.mp4', poster:'images/wobh-site.jpg', cap:'The website: drag each object into the container where it belongs, then open a container to look inside.'},
       ],
       statement:[
