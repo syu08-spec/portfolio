@@ -168,7 +168,7 @@ nav ul a.on{color:#a53026;font-size:34px}
 @media not all and (max-width:760px) and (pointer:coarse){section h2{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}}
 section h2{font:600 clamp(32px,5vw,48px)/1.05 "Instrument Sans",sans-serif;letter-spacing:-.02em;margin:0 0 32px;color:var(--red)}
 .note{font-size:13px;color:var(--muted);margin:-20px 0 32px}
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;align-items:start}
+.about{display:block;max-width:760px}
 .portrait{aspect-ratio:4/5;background:repeating-linear-gradient(135deg,var(--line) 0 2px,transparent 2px 12px);border-radius:4px;display:grid;place-items:center;color:var(--muted);font-size:14px}
 .about .red{color:#a53026}
 .about p{text-wrap:pretty}
@@ -269,7 +269,6 @@ footer .links a:hover{text-decoration:underline;text-underline-offset:4px}
   <section id="about">
     <h2>About me</h2>
     <div class="about">
-      <div class="portrait">Photo</div>
       <div>
         <p><span class="red">Scarlett</span> is a graphic designer based in Providence, RI, working across typography, image, and visual storytelling.</p>
         <p>Currently pursuing a BFA at Rhode Island School of Design (RISD).</p>
